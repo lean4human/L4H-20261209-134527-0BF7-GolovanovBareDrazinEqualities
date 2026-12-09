@@ -24,6 +24,30 @@
           "value": "该刻画说明两个核心幂等元的差以及余项如何决定并联和是否具有所指定的有限 Drazin 逆。"
         }
       },
+      "review": {
+        "boundary_cases": "Coincident cores give z = 0, so the two algebraic tests hold automatically. The remaining P is the common-core residue by ts = p and P = t − (ts)t. The target also admits zero cores and the zero ring.",
+        "correspondence": {
+          "conclusion": "The target asserts an equivalence between existence of a finite Drazin inverse of t together with t^D = a^D + c^D and the conjunction of abz = zba, zbz = 0, and nilpotence of the ordered element P.",
+          "correspondence": "The inverse-notation bridge identifies the output assertion with FD t (u + v). The fixed declaration tests the commutation, outer equation, and remainder of this candidate using the three ordered expressions given in the frozen README and Target.",
+          "definitions": "The finite Drazin inverse is the commuting outer inverse with nilpotent remainder defined after Lemma 2.2. The target uses the same remainder x − (xy)x and uses Classical.choose on an existence proof. Uniqueness makes that choice equal to the displayed witness.",
+          "hypotheses": "The universal ring has an associative product and a unit. The two inverse equations express that a + c is a unit with inverse b. FD a u and FD c v express the required finite Drazin invertibility of both inputs.",
+          "reviewer": "site-review-8w4_E_4-Lz5AL5vnih5H-PnyDrJ58znkqXZoRLGmzqs",
+          "scope": "The characterization covers arbitrary input cores, including coincident or distinct cores and the zero ring. Theorem 5.2(c) covers the coincident-core case, and the three-condition characterization is attributed to the TrureTuring contributors.",
+          "source_statement": "Golovanov asks in §10, Problem 10.1, p. 29 for a characterization of when the Hua element is finite-Drazin invertible and its inverse is the sum of the input inverses. The paragraph following the question expressly allows arbitrary input core idempotents."
+        },
+        "dependencies": "The frozen Lean proposition uses ring operations, IsNilpotent, and Classical.choose. Its inverse notation follows the uniqueness in the paper and in the fixed upstream bridge. The two-sided inverse of a + c is used in the ordered defect identities.",
+        "domains": "All elements and all inverse witnesses lie in the same unital associative ring R, at an arbitrary Lean universe. Multiplication remains ordered. The scope is finite Drazin invertibility in rings.",
+        "evidence": {
+          "audit_sha256": "2f48dd59eb1f4e94fe1a03c621fea88da61ba25e7684793a6dd451a99d5e551f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44d6e05de6612b45e99ca327af6663ec4ef7194428077e08eaa001ee7cbf470f"
+        },
+        "nonvacuity": "Over ℚ, a = c = u = v = 1 and b = 1/2 give t = 1/2 and satisfy both sides. Over ℤ, a = u = 0 and c = v = b = 1 give distinct cores and fail the outer equation, so the input conditions alone leave a genuine test.",
+        "preparer": "site-publication-59e84adc96afab39789a79db5ceb29257dd90544",
+        "reviewer": "site-review-8w4_E_4-Lz5AL5vnih5H-PnyDrJ58znkqXZoRLGmzqs",
+        "source_sha256": "31bdd5cbec561fc0453b52343905395df9ee9cf379902514e4e5e53b9bff4053",
+        "target_digest": "1b97b9b1ec3f358a4f4c47e71a3808e44db4165d094a176f8ec95df448302584"
+      },
       "source": {
         "authors": [
           "Yaashaa Golovanov"
@@ -34,7 +58,7 @@
         "revision": "59e84adc96afab39789a79db5ceb29257dd90544",
         "sha256": "31bdd5cbec561fc0453b52343905395df9ee9cf379902514e4e5e53b9bff4053"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b97b9b1ec3f358a4f4c47e71a3808e44db4165d094a176f8ec95df448302584"
     }
   }

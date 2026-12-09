@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(R\\) be a unital associative ring and let \\(a,c\\in R\\) be finite-Drazin invertible. Assume \\(a+c\\) is a unit. Put \\(b=(a+c)^{-1}\\) and \\(t=a-aba\\).",
+      "id": "domain-and-hua-coupling",
+      "lean_fragment": "∀ (R : Type w) [Ring R] (a c u v b : R)\n      (hab : (a + c) * b = 1) (hba : b * (a + c) = 1)\n      (ha : GolovanovProblem101.FD a u) (hc : GolovanovProblem101.FD c v),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(x\\in R\\), its finite Drazin inverse \\(y=x^D\\) is the unique element satisfying \\(yxy=y\\), \\(xy=yx\\), and nilpotence of \\(x-(xy)x\\).",
+      "id": "finite-drazin-definition",
+      "lean_fragment": "def GolovanovProblem101.FD {R : Type w} [Ring R] (x y : R) : Prop :=\n  (y * x) * y = y ∧ x * y = y * x ∧ IsNilpotent (x - (x * y) * x)\n\n/-- The finite Drazin inverse of an element with a finite Drazin witness. -/\nnoncomputable def GolovanovProblem101.drazin {R : Type w} [Ring R]\n    (x : R) (h : ∃ y, GolovanovProblem101.FD x y) : R :=\n  Classical.choose h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the characterization in the Lean target, put \\(u=a^D\\), \\(v=c^D\\), \\(p=au\\), \\(r=cv\\), \\(z=r-p\\), \\(n_a=a-pa\\), and \\(n_c=c-rc\\).",
+      "id": "criterion-terms",
+      "lean_fragment": "let p := a * u\n    let r := c * v\n    let z := r - p\n    let nₐ := a - p * a\n    let nc := c - r * c\n    let t := a - a * b * a\n    let P := c * b * nₐ * b * c + a * b * nc * b * a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Characterize the pairs \\((a,c)\\) for which \\(t\\) is finite-Drazin invertible and \\(t^D=a^D+c^D\\). The two input core idempotents may coincide or differ.",
+      "id": "output-property",
+      "lean_fragment": "(∃ ht : ∃ y, GolovanovProblem101.FD t y,\n      GolovanovProblem101.drazin t ht =\n        GolovanovProblem101.drazin a ⟨u, ha⟩ + GolovanovProblem101.drazin c ⟨v, hc⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "abz=zba,\\qquad zbz=0,\\qquad cbn_a bc+abn_c ba\\ \\text{is nilpotent}.",
+      "id": "commutation-and-outer-inverse",
+      "lean_fragment": "a * b * z = z * b * a ∧ z * b * z = 0 ∧ IsNilpotent P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the desired property holds exactly when all three conditions hold\n\\[\nabz=zba,\\qquad zbz=0,\\qquad cbn_a bc+abn_c ba\\ \\text{is nilpotent}.\n\\]",
+      "id": "nilpotence-and-equivalence",
+      "lean_fragment": "let P := c * b * nₐ * b * c + a * b * nc * b * a\n    (∃ ht : ∃ y, GolovanovProblem101.FD t y,\n      GolovanovProblem101.drazin t ht =\n        GolovanovProblem101.drazin a ⟨u, ha⟩ + GolovanovProblem101.drazin c ⟨v, hc⟩) ↔\n      a * b * z = z * b * a ∧ z * b * z = 0 ∧ IsNilpotent P",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-59e84adc96afab39789a79db5ceb29257dd90544",
+  "reading": {
+    "en": {
+      "contribution": "The characterization reduces those three requirements to two explicit identities involving the difference of the input core idempotents and a nilpotence test on an ordered expression in the input remainders.",
+      "credit": "Yaashaa Golovanov poses Problem 10.1 and establishes the coincident-core criterion in Theorem 5.2(c). The TrureTuring contributors establish the full three-condition characterization in GolovanovBareDrazinEqualities.result.",
+      "motivation": "A sum of the two finite Drazin inverses is a natural candidate for the inverse of the Hua parallel sum. The candidate must commute with the output, satisfy the outer inverse equation, and have nilpotent remainder. When the input cores differ, each test matters.",
+      "statement": "Let \\(R\\) be a unital associative ring and let \\(a,c\\in R\\) be finite-Drazin invertible. Assume \\(a+c\\) is a unit. Put \\(b=(a+c)^{-1}\\) and \\(t=a-aba\\). Characterize the pairs \\((a,c)\\) for which \\(t\\) is finite-Drazin invertible and \\(t^D=a^D+c^D\\). The two input core idempotents may coincide or differ.\n\nFor the characterization in the Lean target, put \\(u=a^D\\), \\(v=c^D\\), \\(p=au\\), \\(r=cv\\), \\(z=r-p\\), \\(n_a=a-pa\\), and \\(n_c=c-rc\\). Prove that the desired property holds exactly when all three conditions hold\n\\[\nabz=zba,\\qquad zbz=0,\\qquad cbn_a bc+abn_c ba\\ \\text{is nilpotent}.\n\\]",
+      "title": "Characterizing bare Drazin equalities with arbitrary input cores (Golovanov, Problem 10.1)"
+    },
+    "zh": {
+      "contribution": "该刻画把三项要求写成两个涉及输入核心幂等元之差的等式，以及对由输入余项按固定乘法次序组成的元素进行的幂零性检验。",
+      "credit": "Yaashaa Golovanov 在问题 10.1 提出一般问题，在定理 5.2(c) 给出同核心情形。任意输入核心的三条件刻画由 TrureTuring 贡献者在 GolovanovBareDrazinEqualities.result 中证明。",
+      "motivation": "两个输入的有限 Drazin 逆之和是 Hua 并联和的逆元候选。判定它是否为所求逆，需要检查它与输出交换、满足外逆等式且输出余项幂零。输入核心幂等元相异时，这三项都参与判定。",
+      "statement": "设 \\(R\\) 为含幺结合环，\\(a,c\\in R\\) 均有有限 Drazin 逆，且 \\(a+c\\) 可逆。令 \\(b=(a+c)^{-1}\\) 及 \\(t=a-aba\\)。刻画使 \\(t\\) 有有限 Drazin 逆且 \\(t^D=a^D+c^D\\) 的元素对 \\((a,c)\\)。两个输入核心幂等元可以相同，也可以不同。\n\n在 Lean 目标中，令 \\(u=a^D\\)、\\(v=c^D\\)、\\(p=au\\)、\\(r=cv\\)、\\(z=r-p\\)、\\(n_a=a-pa\\)、\\(n_c=c-rc\\)。证明所求性质成立当且仅当下列三个条件同时成立\n\\[\nabz=zba,\\qquad zbz=0,\\qquad cbn_a bc+abn_c ba\\ \\text{是幂零元}.\n\\]",
+      "title": "任意输入核心幂等元下的有限 Drazin 逆等式（Golovanov，问题 10.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134527-0BF7-GolovanovBareDrazinEqualities",
+  "review_scope": {
+    "boundary_cases": "Coincident cores give z = 0, so the two algebraic tests hold automatically. The remaining P is the common-core residue by ts = p and P = t − (ts)t. The target also admits zero cores and the zero ring.",
+    "correspondence": {
+      "conclusion": "The target asserts an equivalence between existence of a finite Drazin inverse of t together with t^D = a^D + c^D and the conjunction of abz = zba, zbz = 0, and nilpotence of the ordered element P.",
+      "correspondence": "The inverse-notation bridge identifies the output assertion with FD t (u + v). The fixed declaration tests the commutation, outer equation, and remainder of this candidate using the three ordered expressions given in the frozen README and Target.",
+      "definitions": "The finite Drazin inverse is the commuting outer inverse with nilpotent remainder defined after Lemma 2.2. The target uses the same remainder x − (xy)x and uses Classical.choose on an existence proof. Uniqueness makes that choice equal to the displayed witness.",
+      "hypotheses": "The universal ring has an associative product and a unit. The two inverse equations express that a + c is a unit with inverse b. FD a u and FD c v express the required finite Drazin invertibility of both inputs.",
+      "reviewer": "site-review-8w4_E_4-Lz5AL5vnih5H-PnyDrJ58znkqXZoRLGmzqs",
+      "scope": "The characterization covers arbitrary input cores, including coincident or distinct cores and the zero ring. Theorem 5.2(c) covers the coincident-core case, and the three-condition characterization is attributed to the TrureTuring contributors.",
+      "source_statement": "Golovanov asks in §10, Problem 10.1, p. 29 for a characterization of when the Hua element is finite-Drazin invertible and its inverse is the sum of the input inverses. The paragraph following the question expressly allows arbitrary input core idempotents."
+    },
+    "dependencies": "The frozen Lean proposition uses ring operations, IsNilpotent, and Classical.choose. Its inverse notation follows the uniqueness in the paper and in the fixed upstream bridge. The two-sided inverse of a + c is used in the ordered defect identities.",
+    "domains": "All elements and all inverse witnesses lie in the same unital associative ring R, at an arbitrary Lean universe. Multiplication remains ordered. The scope is finite Drazin invertibility in rings.",
+    "nonvacuity": "Over ℚ, a = c = u = v = 1 and b = 1/2 give t = 1/2 and satisfy both sides. Over ℤ, a = u = 0 and c = v = b = 1 give distinct cores and fail the outer equation, so the input conditions alone leave a genuine test.",
+    "preparer": "site-publication-59e84adc96afab39789a79db5ceb29257dd90544",
+    "reviewer": "site-review-8w4_E_4-Lz5AL5vnih5H-PnyDrJ58znkqXZoRLGmzqs",
+    "source_sha256": "31bdd5cbec561fc0453b52343905395df9ee9cf379902514e4e5e53b9bff4053",
+    "target_digest": "1b97b9b1ec3f358a4f4c47e71a3808e44db4165d094a176f8ec95df448302584"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yaashaa Golovanov"
+    ],
+    "locator": "arXiv:2611.19664v1, §10, Problem 10.1 and the following paragraph (printed p. 29).",
+    "path": "README.md",
+    "prior_credit": "Golovanov proves the output inverse criterion for coincident input cores in Theorem 5.2(c). The TrureTuring contributors prove the full three-condition characterization with arbitrary input cores in GolovanovBareDrazinEqualities.result.",
+    "revision": "59e84adc96afab39789a79db5ceb29257dd90544",
+    "sha256": "31bdd5cbec561fc0453b52343905395df9ee9cf379902514e4e5e53b9bff4053"
+  },
+  "source_digest": "31bdd5cbec561fc0453b52343905395df9ee9cf379902514e4e5e53b9bff4053",
+  "sources": {
+    "README.md": {
+      "sha256": "31bdd5cbec561fc0453b52343905395df9ee9cf379902514e4e5e53b9bff4053"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GroupWithZero.Basic\nimport Mathlib.Algebra.Ring.Idempotent\n\nuniverse w\n\n/-- An outer inverse that commutes with the input and has nilpotent remainder. -/\ndef GolovanovProblem101.FD {R : Type w} [Ring R] (x y : R) : Prop :=\n  (y * x) * y = y ∧ x * y = y * x ∧ IsNilpotent (x - (x * y) * x)\n\n/-- The finite Drazin inverse of an element with a finite Drazin witness. -/\nnoncomputable def GolovanovProblem101.drazin {R : Type w} [Ring R]\n    (x : R) (h : ∃ y, GolovanovProblem101.FD x y) : R :=\n  Classical.choose h\n\n/-- Golovanov, Problem 10.1, with the characterization stated as three tests. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type w) [Ring R] (a c u v b : R)\n      (hab : (a + c) * b = 1) (hba : b * (a + c) = 1)\n      (ha : GolovanovProblem101.FD a u) (hc : GolovanovProblem101.FD c v),\n    let p := a * u\n    let r := c * v\n    let z := r - p\n    let nₐ := a - p * a\n    let nc := c - r * c\n    let t := a - a * b * a\n    let P := c * b * nₐ * b * c + a * b * nc * b * a\n    (∃ ht : ∃ y, GolovanovProblem101.FD t y,\n      GolovanovProblem101.drazin t ht =\n        GolovanovProblem101.drazin a ⟨u, ha⟩ + GolovanovProblem101.drazin c ⟨v, hc⟩) ↔\n      a * b * z = z * b * a ∧ z * b * z = 0 ∧ IsNilpotent P\n",
+    "state": "preparing",
+    "target_digest": "1b97b9b1ec3f358a4f4c47e71a3808e44db4165d094a176f8ec95df448302584"
+  },
+  "target_id": "proposition"
+}

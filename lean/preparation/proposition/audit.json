@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The same domain covers zero elements and the zero ring, where the sole element is the identity and the inverse equations still make sense.",
+      "clause": "domain-and-hua-coupling",
+      "conclusion": "The quantified data are the inputs to the whole characterization of the Hua element associated with the pair (a,c).",
+      "definitions": "The element b is each input sum’s two-sided inverse. The local binding t is a − a*b*a in the source order.",
+      "dependencies": "The two equations with b identify a unique unit inverse and permit the two ordered expressions t = abc and t = cba.",
+      "hypotheses": "The four binders express the two ordered inverse equations and existence of finite Drazin witnesses for a and c via the supplied u and v.",
+      "nonvacuity": "In ℤ one may take a = 0, c = 1, u = 0, and v = b = 1. The inverse equations and both input FD predicates hold.",
+      "quantifiers": "The target quantifies over every unital associative ring R and all a, c and candidate witnesses u, v and b in that ring.",
+      "scope_and_credit": "Problem 10.1 on p. 29 supplies the ring and coupling assumptions. The two-sided equalities and the explicit witnesses encode those assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A unit has zero remainder with its ordinary inverse. A nilpotent element admits zero as its finite Drazin inverse, including at x = 0.",
+      "clause": "finite-drazin-definition",
+      "conclusion": "Classical.choose provides a witness of FD and uniqueness identifies its value with the finite Drazin inverse in the paper.",
+      "definitions": "FD conjoins the outer inverse equation, commutation, and nilpotence of x − (xy)x, the remainder in Definition 2.1 and the paragraph after Lemma 2.2.",
+      "dependencies": "The paper states uniqueness on p. 3. The cited Lean file establishes it in fd_unique and uses it in inverse_notation_bridge.",
+      "hypotheses": "The chosen inverse is defined under an existence proof. The finite Drazin witnesses for a and c meet that requirement in the target.",
+      "nonvacuity": "FD 1 1 and FD 0 0 both hold in ℤ. In the latter the zero witness gives a nilpotent remainder with exponent one.",
+      "quantifiers": "For any x in the ring the relation applies to any proposed witness y. The drazin function takes a proof that some such y exists.",
+      "scope_and_credit": "Definition 2.1, Lemma 2.2, and the paragraph after that lemma supply this finite Drazin convention. The frozen Lean names implement the same predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When p = r, z is zero. When one core is zero its input remainder is the whole corresponding input, as given by the same expression.",
+      "clause": "criterion-terms",
+      "conclusion": "The local expression P collects the two ordered remainder terms in the frozen criterion. The order c*b*nₐ*b*c plus a*b*nc*b*a is preserved.",
+      "definitions": "The core idempotents are p = au and r = cv, their difference is z = r − p, and the input remainders are a − pa and c − rc.",
+      "dependencies": "Definition 2.1 and Lemma 2.2 give the core and remainder terminology. The pinned upstream result introduces z and P in the same multiplication order.",
+      "hypotheses": "The outer equation and commutation in each input FD predicate give the core idempotents and let their associated input remainders be read as in the paper.",
+      "nonvacuity": "For a = u = 0 and c = v = b = 1 in ℤ, the core idempotents are 0 and 1, so their difference can be nonzero for admissible data.",
+      "quantifiers": "The bindings are determined by the quantified ring elements and the unique input inverse witnesses for each admissible pair.",
+      "scope_and_credit": "Golovanov supplies the core and remainder notation and asks for the arbitrary-core criterion. The ordered expression P is part of the TrureTuring answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If t = 0, its finite Drazin inverse is 0. The output property then holds exactly when the sum of the two input inverses is 0.",
+      "clause": "output-property",
+      "conclusion": "The equality says precisely that the unique finite Drazin inverse of t equals the sum of the unique finite Drazin inverses of a and c.",
+      "definitions": "The output uses the same FD predicate as the inputs. Each of the three drazin expressions uses a proof that the corresponding inverse exists.",
+      "dependencies": "The fixed inverse_notation_bridge uses uniqueness to identify this exact formula with FD t (u + v), including the existence direction.",
+      "hypotheses": "The supplied witnesses give input inverse existence. Output existence is part of the property being characterized, and the core idempotents remain arbitrary.",
+      "nonvacuity": "Over ℚ, taking a = c = u = v = 1 and b = 1/2 gives t = 1/2, with inverse 2 equal to u + v.",
+      "quantifiers": "For each admissible input pair, the left side existentially requires a proof ht that t has an FD witness and then asserts the equality for the chosen inverse.",
+      "scope_and_credit": "This is the property posed in Problem 10.1 and discussed in the following paragraph on p. 29. It is the left side of the TrureTuring characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When z = 0, both algebraic tests hold by multiplication with zero. This includes equal zero cores and equal unit cores.",
+      "clause": "commutation-and-outer-inverse",
+      "conclusion": "The equality abz = zba is equivalent to candidate commutation ts = st. The equality zbz = 0 is equivalent to the candidate outer equation sts = s.",
+      "definitions": "For s = u + v the fixed ordered defects are ts = p + abz, st = p + zba, and sts − s = −zbz.",
+      "dependencies": "The pinned ordered_defects and three_test_iff declarations supply the corresponding equalities in the same order of noncommutative factors.",
+      "hypotheses": "The identities expressing the defects use the original two-sided inverse and input FD hypotheses. In particular the input inverse witnesses commute with their inputs.",
+      "nonvacuity": "For a = u = 0 and c = v = b = 1 in ℤ, z = 1 and P = 0. The commutation test holds and the outer test fails since zbz = 1.",
+      "quantifiers": "The two identities are required of the computed z for every admissible pair and sit in the conjunction of tests on that pair.",
+      "scope_and_credit": "The two tests are the algebraic part of the TrureTuring answer to Problem 10.1. Golovanov’s Theorem 5.2(c) treats coincident cores.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For coincident cores ts = p, so P is the common-core residue and the two ordered equality tests hold automatically. Zero residue is nilpotent.",
+      "clause": "nilpotence-and-equivalence",
+      "conclusion": "If the left side holds, FD t s gives all three tests. If all three tests hold, they give FD t s, so t has a finite Drazin inverse equal to s.",
+      "definitions": "P = cbnₐbc + abn_cba is exactly t − (ts)t for s = u + v, with the ordered product in each summand specified by the target.",
+      "dependencies": "The ordered remainder identity and three_test_iff give the three FD requirements together. The inverse_notation_bridge supplies the final equivalence with the explicit inverse equality.",
+      "hypotheses": "The coupling and finite Drazin input predicates are the hypotheses of the remainder identity. The nilpotence of P is one of the tests on the right side.",
+      "nonvacuity": "Over ℚ with a = c = 1 both input remainders vanish and P = 0. In the ℤ case a = 0, c = 1, P also vanishes while the outer test fails.",
+      "quantifiers": "For each admissible pair the equivalence runs in both directions. The last condition asks for a power of the computed P that vanishes.",
+      "scope_and_credit": "The residual nilpotence criterion under coincident cores is Golovanov’s Theorem 5.2(c). The full equivalence with arbitrary cores is the cited TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44d6e05de6612b45e99ca327af6663ec4ef7194428077e08eaa001ee7cbf470f",
+  "repository": "lean4human/L4H-20261209-134527-0BF7-GolovanovBareDrazinEqualities",
+  "reviewer_operation": "site-review-8w4_E_4-Lz5AL5vnih5H-PnyDrJ58znkqXZoRLGmzqs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 10.1 on p. 29 specifies a unital associative ring, finite Drazin input inverses, an invertible input sum, the Hua element, and the joint output existence and inverse equality to characterize. The definition after Lemma 2.2 supplies all three FD conditions and uniqueness. The frozen target carries those inputs and the entire output property into a biconditional with the three tests, including arbitrary input cores and the ordered remainder. Theorem 5.2(c) gives the coincident-core case. The pinned TrureTuring result supplies the three-condition characterization for arbitrary cores.",
+  "source_digest": "31bdd5cbec561fc0453b52343905395df9ee9cf379902514e4e5e53b9bff4053",
+  "target_id": "proposition"
+}
