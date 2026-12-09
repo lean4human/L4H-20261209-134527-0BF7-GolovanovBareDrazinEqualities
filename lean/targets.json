@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134527-0BF7-GolovanovBareDrazinEqualities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(R\\) be a unital associative ring and let \\(a,c\\in R\\) be finite-Drazin invertible. Assume \\(a+c\\) is a unit. Put \\(b=(a+c)^{-1}\\) and \\(t=a-aba\\). Characterize the pairs \\((a,c)\\) for which \\(t\\) is finite-Drazin invertible and \\(t^D=a^D+c^D\\). The two input core idempotents may coincide or differ.\n\nFor the characterization in the Lean target, put \\(u=a^D\\), \\(v=c^D\\), \\(p=au\\), \\(r=cv\\), \\(z=r-p\\), \\(n_a=a-pa\\), and \\(n_c=c-rc\\). Prove that the desired property holds exactly when all three conditions hold\n\\[\nabz=zba,\\qquad zbz=0,\\qquad cbn_a bc+abn_c ba\\ \\text{is nilpotent}.\n\\]",
+          "title": "Characterizing bare Drazin equalities with arbitrary input cores (Golovanov, Problem 10.1)",
+          "value": "The criterion identifies the roles of the difference of the core idempotents and the residual term in deciding when the parallel sum has the proposed finite Drazin inverse."
+        },
+        "zh": {
+          "statement": "设 \\(R\\) 为含幺结合环，\\(a,c\\in R\\) 均有有限 Drazin 逆，且 \\(a+c\\) 可逆。令 \\(b=(a+c)^{-1}\\) 及 \\(t=a-aba\\)。刻画使 \\(t\\) 有有限 Drazin 逆且 \\(t^D=a^D+c^D\\) 的元素对 \\((a,c)\\)。两个输入核心幂等元可以相同，也可以不同。\n\n在 Lean 目标中，令 \\(u=a^D\\)、\\(v=c^D\\)、\\(p=au\\)、\\(r=cv\\)、\\(z=r-p\\)、\\(n_a=a-pa\\)、\\(n_c=c-rc\\)。证明所求性质成立当且仅当下列三个条件同时成立\n\\[\nabz=zba,\\qquad zbz=0,\\qquad cbn_a bc+abn_c ba\\ \\text{是幂零元}.\n\\]",
+          "title": "任意输入核心幂等元下的有限 Drazin 逆等式（Golovanov，问题 10.1）",
+          "value": "该刻画说明两个核心幂等元的差以及余项如何决定并联和是否具有所指定的有限 Drazin 逆。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yaashaa Golovanov"
+        ],
+        "locator": "arXiv:2611.19664v1, §10, Problem 10.1 and the following paragraph (printed p. 29).",
+        "path": "README.md",
+        "prior_credit": "Golovanov proves the output inverse criterion for coincident input cores in Theorem 5.2(c). The TrureTuring contributors prove the full three-condition characterization with arbitrary input cores in GolovanovBareDrazinEqualities.result.",
+        "revision": "59e84adc96afab39789a79db5ceb29257dd90544",
+        "sha256": "31bdd5cbec561fc0453b52343905395df9ee9cf379902514e4e5e53b9bff4053"
+      },
+      "state": "preparing",
+      "target_digest": "1b97b9b1ec3f358a4f4c47e71a3808e44db4165d094a176f8ec95df448302584"
+    }
+  }
 }
